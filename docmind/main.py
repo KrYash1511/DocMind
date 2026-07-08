@@ -2,7 +2,6 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from docmind.api.routes import router
@@ -22,10 +21,5 @@ app.add_middleware(
 )
 app.include_router(router)
 
-frontend_dir = Path(__file__).resolve().parents[1] / "frontend"
-app.mount("/static", StaticFiles(directory=frontend_dir / "static"), name="static")
-
-
-@app.get("/")
-def index() -> FileResponse:
-    return FileResponse(frontend_dir / "index.html")
+web_dir = Path(__file__).resolve().parents[1] / "web" / "out"
+app.mount("/", StaticFiles(directory=web_dir, html=True), name="web")
