@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocMindAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">D</div>
+          <div>
+            <h1>DocMindAI</h1>
+            <p>Grounded PDF intelligence</p>
+          </div>
+        </div>
+        <label class="upload-zone" for="pdfInput">
+          <input id="pdfInput" type="file" accept="application/pdf" multiple />
+          <span class="upload-icon">+</span>
+          <strong>Upload PDFs</strong>
+          <small>Drop in source material and ask precise questions.</small>
+        </label>
+        <div class="section-title">
+          <span>Documents</span>
+          <button id="refreshDocs" title="Refresh documents">R</button>
+        </div>
+        <div id="documents" class="documents"></div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Research workspace</span>
+            <h2>Ask across your PDF library</h2>
+          </div>
+          <div class="status-pill" id="appStatus">Ready</div>
+        </header>
+
+        <section id="messages" class="messages">
+          <article class="message assistant">
+            <div class="bubble">
+              <p>Upload one or more PDFs, then ask a question. I will answer from the indexed pages and attach citations.</p>
+            </div>
+          </article>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <textarea id="queryInput" rows="1" placeholder="Ask a question about your documents..."></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </main>
+
+      <aside class="drawer">
+        <div class="drawer-head">
+          <span class="eyebrow">Sources</span>
+          <h3>Citation drawer</h3>
+        </div>
+        <div id="citations" class="citations">
+          <p class="muted">Cited pages will appear here after an answer.</p>
+        </div>
+        <iframe id="pdfViewer" title="PDF citation viewer"></iframe>
+      </aside>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+services:
+  api:
+    build: .
+    command: uvicorn docmind.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://valkey:6379/0
+      STORAGE_DIR: /app/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - docmind-storage:/app/storage
+    depends_on:
+      - qdrant
+      - valkey
+
+  worker:
+    build: .
+    command: rq worker docmind --url redis://valkey:6379/0
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://valkey:6379/0
+      STORAGE_DIR: /app/storage
+    volumes:
+      - .:/app
+      - docmind-storage:/app/storage
+    depends_on:
+      - qdrant
+      - valkey
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+  valkey:
+    image: valkey/valkey:8
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey-data:/data
+
+volumes:
+  qdrant-data:
+  valkey-data:
+  docmind-storage:
